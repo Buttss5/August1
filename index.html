@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AJT💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Great+Vibes&family=Nunito:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --blush: #ffe1ec;
+      --cream: #fff7f3;
+      --rose: #e0416f;
+      --rose-deep: #b6255a;
+      --plum: #4a2440;
+      --gold: #d9a55c;
+      --frame: #fffdfb;
+      --shadow: rgba(182, 37, 90, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      color: var(--plum);
+      background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 40%, #fff 100%);
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Playfair Display', serif;
+      margin: 0;
+    }
+
+    .script {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+    }
+
+    /* ---------- Floating petals background ---------- */
+    #petal-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      will-change: transform;
+      font-size: 20px;
+      opacity: 0.85;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+      }
+
+      100% {
+        transform: translateY(110vh) translateX(var(--drift, 40px)) rotate(360deg);
+      }
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 90px 20px;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .eyebrow {
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--rose-deep);
+      font-weight: 700;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: riseIn 1s ease forwards 0.2s;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      color: var(--rose-deep);
+      line-height: 1.05;
+      opacity: 0;
+      animation: riseIn 1.1s ease forwards 0.5s;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.4em;
+      color: var(--rose);
+      margin-top: 6px;
+    }
+
+    .hero p.date {
+      margin-top: 22px;
+      font-size: 1.05rem;
+      color: var(--plum);
+      opacity: 0;
+      animation: riseIn 1s ease forwards 0.9s;
+    }
+
+    .hero .heart-mark {
+      margin-top: 34px;
+      font-size: 2rem;
+      opacity: 0;
+      animation: riseIn 1s ease forwards 1.2s, pulse 1.8s ease-in-out infinite 2.2s;
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      opacity: 0.7;
+      animation: bob 2s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translate(-50%, 0);
+      }
+
+      50% {
+        transform: translate(-50%, 8px);
+      }
+    }
+
+    /* ---------- reveal-on-scroll ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--rose-deep);
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto 50px;
+      color: #7a5468;
+      font-size: 1rem;
+    }
+
+    /* ---------- PHOTOS ---------- */
+    .photo-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 34px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .polaroid {
+      background: var(--frame);
+      padding: 16px 16px 46px;
+      width: 250px;
+      box-shadow: 0 18px 40px var(--shadow);
+      border-radius: 4px;
+      transition: transform .35s ease, box-shadow .35s ease;
+      position: relative;
+    }
+
+    .polaroid:nth-child(1) {
+      transform: rotate(-6deg);
+    }
+
+    .polaroid:nth-child(2) {
+      transform: rotate(4deg);
+    }
+
+    .polaroid:nth-child(3) {
+      transform: rotate(-2deg);
+    }
+
+    .polaroid:hover {
+      transform: scale(1.05) rotate(0deg);
+      box-shadow: 0 24px 50px var(--shadow);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, #ffeef4, #fff);
+      border: 1px solid #f6d7e2;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-frame.has-img img {
+      display: block;
+    }
+
+    .photo-frame.has-img .placeholder {
+      display: none;
+    }
+
+    .placeholder {
+      text-align: center;
+      color: var(--rose);
+      font-size: 13px;
+      padding: 10px;
+    }
+
+    .placeholder svg {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 6px;
+      opacity: 0.75;
+    }
+
+    .polaroid-caption {
+      text-align: center;
+      margin-top: 14px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.4rem;
+      color: var(--rose-deep);
+      outline: none;
+    }
+
+    /* ---------- LETTER / ENVELOPE ---------- */
+    .letter-stage {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .envelope {
+      width: 320px;
+      max-width: 88vw;
+      cursor: pointer;
+      position: relative;
+      height: 210px;
+      perspective: 1000px;
+    }
+
+    .env-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fff, #fff3f7);
+      border: 1px solid #f0c3d4;
+      border-radius: 6px;
+      box-shadow: 0 20px 40px var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform .7s cubic-bezier(.6, -0.2, .3, 1.3);
+      z-index: 3;
+    }
+
+    .envelope.open .env-flap {
+      transform: rotateX(180deg);
+    }
+
+    .seal {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      z-index: 4;
+      transition: opacity .3s ease .1s;
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .env-hint {
+      color: var(--rose-deep);
+      font-size: 14px;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .letter-paper {
+      max-width: 560px;
+      margin: 36px auto 0;
+      background: var(--frame);
+      border-radius: 6px;
+      padding: 44px 40px;
+      box-shadow: 0 20px 46px var(--shadow);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 4s ease, max-height 5s ease;
+    }
+
+    .letter-paper.show {
+      opacity: 1;
+      max-height: 1200px;
+    }
+
+    .letter-paper p {
+      text-align: justify;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      margin: 0 0 16px;
+      outline: none;
+    }
+
+    .letter-sign {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--rose-deep);
+      text-align: right;
+      outline: none;
+    }
+
+    .edit-tag {
+      font-size: 11px;
+      color: #b98;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+      margin-top: 10px;
+      opacity: 0.6;
+    }
+
+    /* ---------- FLOWER GAME ---------- */
+    .flower-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .stem-wrap {
+      position: relative;
+      width: 220px;
+      height: 280px;
+    }
+
+    #flowerSvg {
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    #petalsGroup ellipse {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.34, 1.2, .4, 1);
+    }
+
+    .petal-count {
+      font-size: 14px;
+      color: #7a5468;
+    }
+
+    .flower-result {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--rose-deep);
+      min-height: 50px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .flower-result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .flower-reset {
+      border: 1px solid var(--rose);
+      background: none;
+      color: var(--rose-deep);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .flower-reset:hover {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      padding: 70px 20px 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer .script {
+      font-size: 2rem;
+      color: var(--rose-deep);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      color: #8a6577;
+      font-size: 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width:520px) {
+      .polaroid {
+        width: 78vw;
+      }
+    }
+
+    /* ---------- Music widget ---------- */
+    #music-widget {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--frame);
+      border: 1px solid #f3c9da;
+      border-radius: 40px;
+      padding: 10px 16px 10px 10px;
+      box-shadow: 0 14px 30px var(--shadow);
+      font-family: 'Nunito', sans-serif;
+    }
+
+    #musicToggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform .25s ease;
+    }
+
+    #musicToggle:hover {
+      transform: scale(1.08);
+    }
+
+    #musicToggle .bar {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    #musicToggle .bar span {
+      width: 3px;
+      background: #fff;
+      border-radius: 2px;
+      animation: eq 0.9s ease-in-out infinite;
+    }
+
+    #musicToggle .bar span:nth-child(1) {
+      height: 6px;
+      animation-delay: 0s;
+    }
+
+    #musicToggle .bar span:nth-child(2) {
+      height: 14px;
+      animation-delay: .15s;
+    }
+
+    #musicToggle .bar span:nth-child(3) {
+      height: 9px;
+      animation-delay: .3s;
+    }
+
+    #musicToggle.paused .bar span {
+      animation-play-state: paused;
+      height: 5px !important;
+    }
+
+    @keyframes eq {
+
+      0%,
+      100% {
+        transform: scaleY(.4);
+      }
+
+      50% {
+        transform: scaleY(1);
+      }
+    }
+
+    .music-label {
+      font-size: 12px;
+      color: #7a5468;
+      line-height: 1.3;
+    }
+
+    @media (max-width:520px) {
+      #music-widget {
+        bottom: 14px;
+        right: 14px;
+        padding: 8px 12px 8px 8px;
+      }
+
+      .music-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="petal-layer"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">August 1 · Girlfriend's Day</div>
+    <h1>Happy Girlfriend's Day<span class="script"> baby jones</span></h1>
+    <p class="date">Made this for you</p>
+    <div class="heart-mark">💗</div>
+    <div class="scroll-cue">scroll down ↓</div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="photos">
+    <div class="section-title reveal">
+      <h2>Us, in a few frames</h2>
+    </div>
+    <p class="section-sub reveal">A few of our favorite moments.</p>
+    <div class="photo-wrap">
+      <div class="polaroid reveal">
+        <div class="photo-frame" data-idx="1">
+          <img alt="our photo">
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="6" width="18" height="14" rx="2" />
+              <circle cx="12" cy="13" r="3.5" />
+              <path d="M8 6l1.5-2h5L16 6" />
+            </svg>
+            photo 1
+          </div>
+        </div>
+        <div class="polaroid-caption">the first one</div>
+      </div>
+      <div class="polaroid reveal">
+        <div class="photo-frame" data-idx="2">
+          <img alt="our photo">
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="6" width="18" height="14" rx="2" />
+              <circle cx="12" cy="13" r="3.5" />
+              <path d="M8 6l1.5-2h5L16 6" />
+            </svg>
+            photo 2
+          </div>
+        </div>
+        <div class="polaroid-caption">my favorite</div>
+      </div>
+      <div class="polaroid reveal">
+        <div class="photo-frame" data-idx="3">
+          <img alt="our photo">
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="6" width="18" height="14" rx="2" />
+              <circle cx="12" cy="13" r="3.5" />
+              <path d="M8 6l1.5-2h5L16 6" />
+            </svg>
+            photo 3
+          </div>
+        </div>
+        <div class="polaroid-caption">us, always</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter">
+    <div class="section-title reveal">
+      <h2>A letter for you</h2>
+    </div>
+    <p class="section-sub reveal">Click the envelope to open it.</p>
+    <div class="letter-stage reveal">
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="env-body">
+          <div class="env-hint">click to open ✉️</div>
+        </div>
+        <div class="env-flap"></div>
+        <div class="seal">♥</div>
+      </div>
+    </div>
+    <div class="letter-paper reveal" id="letterPaper">
+      <p>My love,</p>
+      <p>Today is a special day, and I just want you to know that I love you so much. No matter what happens, you're the one I'll always choose.</p>
+      <p>I'm so grateful to have you in my life. You make my day feels perfect, even on the days we have little misunderstandings.</p>
+      <p>So today, I want to say: Happy Girlfriend's Day! I made this for you. Acctually I created this just in time, because i don't know how to greet you the way you truly deserve and that's also why it took me until now to finally send this to you.</p>
+      <p>Thank you for being my Girlfriend, Bestfriend, and Enemy sometimes Haha just kidding 😁. I hope you enjoy this day my love.</p>
+      <p>I love you, Babe! </p>
+      <p class="letter-sign">Your love, Buts</p>
+    </div>
+  </section>
+
+  <!-- FLOWER GAME -->
+  <section id="flower">
+    <div class="section-title reveal">
+      <h2>Pick the petals</h2>
+    </div>
+    <p class="section-sub reveal">An old game, with a guaranteed happy ending.</p>
+    <div class="flower-box reveal">
+      <div class="stem-wrap">
+        <svg id="flowerSvg" viewBox="0 0 220 280" onclick="pluckPetal()">
+          <line x1="110" y1="140" x2="110" y2="270" stroke="#6ea86f" stroke-width="6" stroke-linecap="round" />
+          <path d="M110 200 C 80 210, 70 240, 60 255" stroke="#6ea86f" stroke-width="5" fill="none"
+            stroke-linecap="round" />
+          <g id="petalsGroup"></g>
+          <circle cx="110" cy="140" r="20" fill="#d9a55c" />
+        </svg>
+      </div>
+      <div class="petal-count" id="petalCount">8 petals left</div>
+      <div class="flower-result" id="flowerResult"></div>
+      <button class="flower-reset" onclick="resetFlower()">grow it back</button>
+    </div>
+  </section>
+
+  <div id="music-widget">
+    <button id="musicToggle" class="paused" onclick="toggleMusic()" aria-label="Play music">
+      <span class="bar"><span></span><span></span><span></span></span>
+    </button>
+    <div class="music-label">
+      <span id="musicStatus">Music for you</span>
+    </div>
+  </div>
+
+  <footer class="reveal">
+    <span class="script">Happy Girlfriend's Day 💐</span>
+    <p>made with love, care, and a lot of effort</p>
+  </footer>
+
+  <script>
+    /* =========================================================
+       EDIT THESE TWO — this is the only place you need to touch
+       ========================================================= */
+
+    // 1) Photos: put a file path (e.g. "photo1.jpg", same folder as this html)
+    //    or a base64 data URI. Leave "" to keep the placeholder frame.
+    const PHOTOS = {
+      1: "photo1.jpg", // e.g. "photo1.jpg"
+      2: "photo2.jpg", // e.g. "photo2.jpg"
+      3: "photo3.jpg"  // e.g. "photo3.jpg"
+    };
+
+    // 2) Song: put a file path (e.g. "our-song.mp3", same folder as this html).
+    //    Leave "" to use the built-in soft generated melody instead.
+    const SONG_SRC = "Mine.mp3"; // e.g. "our-song.mp3"
+
+    /* ========================================================= */
+
+    document.querySelectorAll('.photo-frame').forEach(frame => {
+      const idx = frame.getAttribute('data-idx');
+      const src = PHOTOS[idx];
+      if (src) {
+        const img = frame.querySelector('img');
+        img.src = src;
+        frame.classList.add('has-img');
+      }
+    });
+
+    /* ---------- Falling petals background ---------- */
+    const petalLayer = document.getElementById('petal-layer');
+    const petalEmojis = ['🌸', '💮', '🌷', '💗', '🌺'];
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+      const left = Math.random() * 100;
+      const duration = 9 + Math.random() * 10;
+      const delay = Math.random() * -20;
+      const size = 14 + Math.random() * 16;
+      const drift = (Math.random() * 80 - 40) + 'px';
+      p.style.left = left + 'vw';
+      p.style.fontSize = size + 'px';
+      p.style.setProperty('--drift', drift);
+      p.style.animationDuration = duration + 's';
+      p.style.animationDelay = delay + 's';
+      petalLayer.appendChild(p);
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    /* ---------- Envelope ---------- */
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      const paper = document.getElementById('letterPaper');
+      env.classList.add('open');
+      setTimeout(() => { paper.classList.add('show'); paper.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 500);
+    }
+
+    /* ---------- Flower petal game (always ends on "loves me") ---------- */
+    const petalPositions = [
+      { x: 110, y: 60, r: -70 }, { x: 150, y: 75, r: -35 }, { x: 172, y: 110, r: 0 },
+      { x: 172, y: 150, r: 35 }, { x: 150, y: 180, r: 70 }, { x: 110, y: 195, r: 110 },
+      { x: 70, y: 180, r: 145 }, { x: 48, y: 110, r: 180 }
+    ];
+    let totalPetals = petalPositions.length; // even number -> alternate so last pluck = "loves me"
+    let remaining = totalPetals;
+    let petalEls = [];
+    const petalsGroup = document.getElementById('petalsGroup');
+    const petalCountEl = document.getElementById('petalCount');
+    const resultEl = document.getElementById('flowerResult');
+
+    // builds the flower with petals blooming in one at a time, slow motion
+    function bloomPetals() {
+      petalsGroup.innerHTML = '';
+      petalEls = [];
+      petalPositions.forEach((p, i) => {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        el.setAttribute('cx', p.x); el.setAttribute('cy', p.y);
+        el.setAttribute('rx', 22); el.setAttribute('ry', 32);
+        el.setAttribute('fill', '#f28fb0');
+        el.setAttribute('stroke', '#e0416f');
+        el.setAttribute('stroke-width', '1');
+        el.style.opacity = '0';
+        el.style.transform = `rotate(${p.r}deg) scale(0.15)`;
+        petalsGroup.appendChild(el);
+        petalEls.push(el);
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = `rotate(${p.r}deg) scale(1)`;
+        }, 320 * i + 150); // one petal at a time, slow motion
+      });
+    }
+    bloomPetals();
+
+    function pluckPetal() {
+      if (remaining <= 0) return;
+      const el = petalEls[remaining - 1];
+      const p = petalPositions[remaining - 1];
+      // slow fade + shrink of just this one petal
+      el.style.opacity = '0';
+      el.style.transform = `rotate(${p.r}deg) scale(0.15)`;
+      remaining--;
+      petalCountEl.textContent = remaining + ' petal' + (remaining === 1 ? '' : 's') + ' left';
+      // she loves me / loves me not, alternating, guaranteed to end on "loves me"
+      const pluckIndex = totalPetals - remaining; // 1-based
+      const lovesMe = (pluckIndex % 2) === 1;
+      resultEl.textContent = lovesMe ? 'she loves me not...💗' : 'she loves me';
+      resultEl.classList.remove('show'); void resultEl.offsetWidth; resultEl.classList.add('show');
+      if (remaining === 0) {
+        setTimeout(() => { resultEl.textContent = 'she loves me. always. 💗'; }, 900);
+      }
+    }
+    function resetFlower() {
+      remaining = totalPetals;
+      petalCountEl.textContent = remaining + ' petals left';
+      resultEl.classList.remove('show');
+      resultEl.textContent = '';
+      bloomPetals(); // one-by-one slow bloom again
+    }
+
+    /* ---------- Soft background music ---------- */
+    /* Default: a gentle generated piano-like melody (no copyrighted audio needed).
+       Set SONG_SRC at the top of this script to use a real song file instead. */
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+    let songAudio = null; // <audio> element, only used when SONG_SRC is set
+    if (SONG_SRC) {
+      songAudio = new Audio(SONG_SRC);
+      songAudio.loop = true;
+      songAudio.volume = 0.1;
+    }
+    const musicBtn = document.getElementById('musicToggle');
+    const musicStatus = document.getElementById('musicStatus');
+
+    // a soft, slow arpeggio in a major-ish scale, looped
+    const melodyNotes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23];
+    let noteIndex = 0;
+
+    function playNote(freq, when, dur) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, when);
+      gain.gain.setValueAtTime(0, when);
+      gain.gain.linearRampToValueAtTime(0.06, when + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(when);
+      osc.stop(when + dur + 0.05);
+
+      // soft octave-up shimmer for warmth
+      const osc2 = audioCtx.createOscillator();
+      const gain2 = audioCtx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, when);
+      gain2.gain.setValueAtTime(0, when);
+      gain2.gain.linearRampToValueAtTime(0.015, when + 0.15);
+      gain2.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      osc2.connect(gain2).connect(audioCtx.destination);
+      osc2.start(when);
+      osc2.stop(when + dur + 0.05);
+    }
+
+    function scheduleMelodyLoop() {
+      if (!musicPlaying) return;
+      const now = audioCtx.currentTime;
+      playNote(melodyNotes[noteIndex % melodyNotes.length], now, 1.6);
+      noteIndex++;
+      melodyTimer = setTimeout(scheduleMelodyLoop, 950);
+    }
+
+    function toggleMusic() {
+      if (songAudio) {
+        if (musicPlaying) { songAudio.pause(); musicPlaying = false; }
+        else { songAudio.play(); musicPlaying = true; }
+      } else {
+        if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+        if (musicPlaying) {
+          musicPlaying = false;
+          clearTimeout(melodyTimer);
+        } else {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          musicPlaying = true;
+          scheduleMelodyLoop();
+        }
+      }
+      musicBtn.classList.toggle('paused', !musicPlaying);
+      musicStatus.textContent = musicPlaying ? 'playing softly…' : 'play music';
+    }
+  </script>
+</body>
+
+</html>
