@@ -864,10 +864,10 @@
       // she loves me / loves me not, alternating, guaranteed to end on "loves me"
       const pluckIndex = totalPetals - remaining; // 1-based
       const lovesMe = (pluckIndex % 2) === 1;
-      resultEl.textContent = lovesMe ? 'she loves me not...💗' : 'she loves me';
+      resultEl.textContent = lovesMe ? 'he loves me not...💗' : 'he loves me';
       resultEl.classList.remove('show'); void resultEl.offsetWidth; resultEl.classList.add('show');
       if (remaining === 0) {
-        setTimeout(() => { resultEl.textContent = 'she loves me. always. 💗'; }, 900);
+        setTimeout(() => { resultEl.textContent = 'he loves me. always. 💗'; }, 900);
       }
     }
     function resetFlower() {
